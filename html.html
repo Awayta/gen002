@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civic Voice - Your Community, Your Voice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.7;
+            color: #2d3748;
+            background: #ffffff;
+        }
+
+        header {
+            background: #fff;
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2b6cb0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #4a5568;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #2b6cb0;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+
+        .cta-button {
+            background: white;
+            color: #667eea;
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: #1a202c;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            color: #718096;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: #f7fafc;
+            padding: 1.75rem 1.5rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            border-color: #cbd5e0;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+            line-height: 1;
+        }
+
+        .card h3 {
+            color: #2d3748;
+            margin-bottom: 0.6rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .card p {
+            color: #4a5568;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .story-section {
+            background: linear-gradient(to bottom, white, #f7fafc);
+            padding: 5rem 0;
+        }
+
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .story-content h3 {
+            color: #2b6cb0;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .story-content p {
+            color: #4a5568;
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .issues-section {
+            background: white;
+        }
+
+        .issue-grid {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .issue-item {
+            background: white;
+            padding: 1.5rem 1.75rem;
+            border-left: 4px solid #667eea;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .issue-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transform: translateX(4px);
+            background: #f7fafc;
+        }
+
+        .issue-item h3 {
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+            font-size: 1.15rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .issue-item p {
+            color: #4a5568;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .learn-more {
+            display: inline-block;
+            margin-top: 0.6rem;
+            color: #667eea;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .learn-more:hover {
+            color: #5a67d8;
+            text-decoration: underline;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 12px;
+            max-width: 700px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: slideDown 0.3s;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            padding: 2rem 2rem 1rem 2rem;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            background: white;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .modal-header h2 {
+            color: #2d3748;
+            font-size: 1.8rem;
+            margin: 0;
+            padding-right: 2rem;
+        }
+
+        .close {
+            position: absolute;
+            right: 1.5rem;
+            top: 1.5rem;
+            color: #718096;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+        .close:hover {
+            color: #2d3748;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-body h3 {
+            color: #2d3748;
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .modal-body p {
+            color: #4a5568;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .modal-body ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .modal-body li {
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .sources {
+            background: #f7fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        .sources h4 {
+            color: #2d3748;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .source-link {
+            display: block;
+            color: #667eea;
+            text-decoration: none;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .source-link:hover {
+            text-decoration: underline;
+        }
+
+        .get-involved {
+            background: #f7fafc;
+            padding: 5rem 0;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            margin: 3rem auto;
+            max-width: 700px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-left: 4px solid #48bb78;
+        }
+
+        .testimonial p {
+            font-style: italic;
+            color: #4a5568;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial cite {
+            color: #2d3748;
+            font-weight: 600;
+            font-style: normal;
+        }
+
+        .team-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 5rem 0;
+            color: white;
+        }
+
+        .team-section .section-title {
+            color: white;
+            text-align: center;
+        }
+
+        .team-section .section-subtitle {
+            color: rgba(255,255,255,0.9);
+            text-align: center;
+            margin: 0 auto 3rem auto;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-member {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+
+        .team-member:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-5px);
+        }
+
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1rem auto;
+        }
+
+        .team-member h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .team-member .role {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .team-member p {
+            color: rgba(255,255,255,0.85);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .newsletter {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 3.5rem 2rem;
+            border-radius: 12px;
+            max-width: 700px;
+            margin: 3rem auto;
+            color: white;
+            text-align: center;
+        }
+
+        .newsletter h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .newsletter p {
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+            font-size: 1.05rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.8rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.9rem 1.2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            background: white;
+            color: #667eea;
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .newsletter-form button:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            background: #2d3748;
+            color: #cbd5e0;
+            text-align: center;
+            padding: 2.5rem 2rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-note {
+            font-size: 0.9rem;
+            color: #a0aec0;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                🗳️ Civic Voice
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#why">Why Care?</a></li>
+                <li><a href="#issues">Issues</a></li>
+                <li><a href="#team">Our Team</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Hey, your opinion matters!</h1>
+        <p>Real talk: politics affects everything from your rent to your job to the air you breathe. Let's make sense of it together.</p>
+    </section>
+
+    <section class="story-section">
+        <div class="container">
+            <div class="story-content">
+                <h3>Here's the thing...</h3>
+                <p>Most of us didn't grow up feeling excited about politics. Maybe it seemed boring, complicated, or like something "other people" dealt with. But here's what we've learned:</p>
+                <p><strong>Politics is just people making decisions that affect other people.</strong> That's it. And when we sit out, we're letting others make those decisions for us.</p>
+                <p>Whether it's the potholes on your street, the cost of healthcare, or how schools are funded – these are all political decisions. And you deserve to have a say in them.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="why">
+        <div class="container">
+            <h2 class="section-title">Why should you care?</h2>
+            <p class="section-subtitle">Because these decisions directly impact your daily life, whether you pay attention or not.</p>
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">💵</div>
+                    <h3>Your Money</h3>
+                    <p>Taxes, minimum wage, student loans, housing costs – all determined by policies and politicians you can influence.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">❤️</div>
+                    <h3>Your Health</h3>
+                    <p>Can you afford to see a doctor? What's covered by insurance? How safe is your drinking water? Political decisions.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">✊</div>
+                    <h3>Your Future & Rights</h3>
+                    <p>Climate change, job opportunities, freedom of speech, voting rights, equal treatment – the world we're building and the rights we're protecting all depend on today's political choices and active participation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="issues-section" id="issues">
+        <div class="container">
+            <h2 class="section-title">What people are talking about</h2>
+            <p class="section-subtitle">These are the hot topics affecting communities right now. You don't need to be an expert – just start paying attention.</p>
+            
+            <div class="issue-grid">
+                <div class="issue-item" onclick="openModal('education')">
+                    <h3>📚 Education</h3>
+                    <p>Should college be more affordable? How much should teachers be paid? What should kids actually learn in school?</p>
+                    <span class="learn-more">Learn more →</span>
+                </div>
+
+                <div class="issue-item" onclick="openModal('healthcare')">
+                    <h3>🏥 Healthcare</h3>
+                    <p>Why is healthcare so expensive? Should everyone have access to affordable care? What about mental health services?</p>
+                    <span class="learn-more">Learn more →</span>
+                </div>
+
+                <div class="issue-item" onclick="openModal('economy')">
+                    <h3>💼 Jobs & Economy</h3>
+                    <p>Is minimum wage enough to live on? Should companies get tax breaks? How do we create good-paying jobs?</p>
+                    <span class="learn-more">Learn more →</span>
+                </div>
+
+                <div class="issue-item" onclick="openModal('climate')">
+                    <h3>🌱 Climate Change</h3>
+                    <p>What's the plan for cleaner energy? How do we protect the environment while supporting workers? What about extreme weather?</p>
+                    <span class="learn-more">Learn more →</span>
+                </div>
+
+                <div class="issue-item" onclick="openModal('justice')">
+                    <h3>⚖️ Justice & Equality</h3>
+                    <p>Is the justice system fair for everyone? Are voting rights protected? How do we address discrimination?</p>
+                    <span class="learn-more">Learn more →</span>
+                </div>
+
+                <div class="issue-item" onclick="openModal('housing')">
+                    <h3>🏘️ Housing & Infrastructure</h3>
+                    <p>Why is rent so high? Who's fixing the roads? How do we make cities more livable for everyone?</p>
+                    <span class="learn-more">Learn more →</span>
+                </div>
+            </div>
+
+            <div class="testimonial">
+                <p>"I used to think politics didn't matter to me. Then my city raised bus fares and I couldn't afford to get to work. That's when I realized – this stuff is literally about my daily life. Now I show up to city council meetings and actually speak up."</p>
+                <cite>— Maria, 28, Chicago</cite>
+            </div>
+        </div>
+    </section>
+
+
+    <footer>
+        <div class="container">
+            <p><strong>Civic Voice</strong> – Because democracy works better when we all participate.</p>
+            <p class="footer-note">This is a non-partisan platform. We're not here to tell you what to think – just to help you stay informed and engaged.</p>
+        </div>
+    </footer>
+
+    <!-- Modal for Issue Details -->
+    <div id="issueModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h2 id="modalTitle"></h2>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // Issue details data
+        const issueData = {
+            education: {
+                title: "📚 Education",
+                content: `
+                    <h3>Why It Matters</h3>
+                    <p>Education determines our children's future and the country's competitiveness. Quality education should be accessible to all Filipinos, not just those who can afford it.</p>
+                    
+                    <h3>Key Issues in the Philippines</h3>
+                    <ul>
+                        <li>Many public schools face overcrowding, with some classrooms having 60+ students per teacher</li>
+                        <li>Teachers often use their own money to buy supplies and materials</li>
+                        <li>DepEd budget is often insufficient to cover all educational needs nationwide</li>
+                        <li>Remote learning challenges during and after the pandemic revealed the digital divide</li>
+                        <li>PISA scores show Filipino students struggling in reading, math, and science compared to global standards</li>
+                    </ul>
+                    
+                    <h3>What You Can Do</h3>
+                    <p>Support teacher welfare programs, advocate for better DepEd funding, volunteer in local schools, and push for improved educational infrastructure in your community.</p>
+                `,
+                sources: [
+                    { text: "Department of Education (DepEd) Official Website", url: "https://www.deped.gov.ph" },
+                    { text: "Philippine Statistics Authority - Education Data", url: "https://psa.gov.ph" },
+                    { text: "CHED - Commission on Higher Education", url: "https://ched.gov.ph" }
+                ]
+            },
+            healthcare: {
+                title: "🏥 Healthcare",
+                content: `
+                    <h3>Why It Matters</h3>
+                    <p>Healthcare costs push many Filipino families into poverty. Access to quality healthcare should be a right, not a privilege for those who can afford it.</p>
+                    
+                    <h3>Current Challenges</h3>
+                    <ul>
+                        <li>PhilHealth coverage often insufficient for major medical expenses</li>
+                        <li>Public hospitals are overcrowded with long waiting times</li>
+                        <li>Many areas lack doctors and medical facilities, especially in rural barangays</li>
+                        <li>Medicine prices remain high, forcing families to choose between treatment and other needs</li>
+                        <li>Mental health services are severely limited despite rising mental health concerns</li>
+                    </ul>
+                    
+                    <h3>What You Can Do</h3>
+                    <p>Support Universal Health Care implementation, demand PhilHealth accountability, advocate for more health centers in underserved areas, and push for mental health support programs.</p>
+                `,
+                sources: [
+                    { text: "Department of Health (DOH)", url: "https://doh.gov.ph" },
+                    { text: "PhilHealth Official Website", url: "https://www.philhealth.gov.ph" },
+                    { text: "Philippine Medical Association", url: "https://www.pma.com.ph" }
+                ]
+            },
+            economy: {
+                title: "💼 Jobs & Economy",
+                content: `
+                    <h3>Why It Matters</h3>
+                    <p>Job security and fair wages determine whether families can afford basic needs. Economic policies affect everything from your salary to the price of rice.</p>
+                    
+                    <h3>Real Talk</h3>
+                    <ul>
+                        <li>Minimum wage varies by region but often doesn't cover a family's basic needs</li>
+                        <li>Contractualization (endo) denies workers benefits and job security</li>
+                        <li>Many Filipinos work abroad as OFWs because local opportunities are limited</li>
+                        <li>Rising costs of goods (bigas, kuryente, gas) outpace salary increases</li>
+                        <li>Small businesses struggle with taxes and regulations while competing with large corporations</li>
+                    </ul>
+                    
+                    <h3>What You Can Do</h3>
+                    <p>Support local businesses, push for regularization of workers, demand transparency in government spending, and advocate for wage increases that match inflation.</p>
+                `,
+                sources: [
+                    { text: "Department of Labor and Employment (DOLE)", url: "https://www.dole.gov.ph" },
+                    { text: "Philippine Statistics Authority - Employment Data", url: "https://psa.gov.ph" },
+                    { text: "Department of Trade and Industry (DTI)", url: "https://www.dti.gov.ph" }
+                ]
+            },
+            climate: {
+                title: "🌱 Climate Change",
+                content: `
+                    <h3>Why It Matters</h3>
+                    <p>The Philippines is one of the most vulnerable countries to climate change. Stronger typhoons, rising sea levels, and unpredictable weather directly affect our communities and livelihoods.</p>
+                    
+                    <h3>What We're Facing</h3>
+                    <ul>
+                        <li>Super typhoons are becoming more frequent and destructive (remember Yolanda/Haiyan)</li>
+                        <li>Flooding affects both coastal and urban areas during rainy season</li>
+                        <li>Farmers face unpredictable weather patterns affecting crops and food security</li>
+                        <li>Coastal communities risk displacement due to rising sea levels</li>
+                        <li>Air pollution in Metro Manila and other cities affects public health</li>
+                    </ul>
+                    
+                    <h3>What You Can Do</h3>
+                    <p>Support renewable energy projects, proper waste management in your barangay, tree-planting initiatives, and hold polluting industries accountable.</p>
+                `,
+                sources: [
+                    { text: "PAGASA - Philippine Atmospheric, Geophysical and Astronomical Services", url: "https://www.pagasa.dost.gov.ph" },
+                    { text: "Department of Environment and Natural Resources (DENR)", url: "https://www.denr.gov.ph" },
+                    { text: "Climate Change Commission", url: "https://climate.gov.ph" }
+                ]
+            },
+            justice: {
+                title: "⚖️ Justice & Equality",
+                content: `
+                    <h3>Why It Matters</h3>
+                    <p>Justice should be equal for all Filipinos, whether rich or poor. A fair system protects everyone's rights and holds the powerful accountable.</p>
+                    
+                    <h3>Current Issues</h3>
+                    <ul>
+                        <li>Justice moves slowly, with cases taking years to resolve</li>
+                        <li>Poor Filipinos often can't afford lawyers for proper legal representation</li>
+                        <li>Jail congestion is a serious problem, with many awaiting trial for years</li>
+                        <li>Human rights concerns, including extrajudicial killings and press freedom</li>
+                        <li>Discrimination still exists based on class, ethnicity, religion, and sexual orientation</li>
+                    </ul>
+                    
+                    <h3>What You Can Do</h3>
+                    <p>Know your rights, support free legal aid programs, monitor local police and justice systems, and stand up against discrimination in your community.</p>
+                `,
+                sources: [
+                    { text: "Commission on Human Rights (CHR)", url: "https://chr.gov.ph" },
+                    { text: "Supreme Court of the Philippines", url: "https://sc.judiciary.gov.ph" },
+                    { text: "Public Attorney's Office (PAO)", url: "https://pao.gov.ph" }
+                ]
+            },
+            housing: {
+                title: "🏘️ Housing & Infrastructure",
+                content: `
+                    <h3>Why It Matters</h3>
+                    <p>Everyone deserves a safe place to live and roads that aren't constantly flooded or full of potholes. Infrastructure affects daily life more than we realize.</p>
+                    
+                    <h3>Reality Check</h3>
+                    <ul>
+                        <li>Housing backlog means millions of Filipino families lack proper homes</li>
+                        <li>Informal settlers face demolition without adequate relocation</li>
+                        <li>Metro Manila traffic costs billions in lost productivity annually</li>
+                        <li>Many roads, bridges, and public facilities need urgent repair</li>
+                        <li>Water supply and sewage systems in many areas are inadequate</li>
+                        <li>Internet connectivity remains slow and expensive compared to neighboring countries</li>
+                    </ul>
+                    
+                    <h3>What You Can Do</h3>
+                    <p>Support socialized housing projects, monitor infrastructure budgets in your LGU, report poor road conditions, and demand better public transportation options.</p>
+                `,
+                sources: [
+                    { text: "Department of Human Settlements and Urban Development (DHSUD)", url: "https://dhsud.gov.ph" },
+                    { text: "Department of Public Works and Highways (DPWH)", url: "https://www.dpwh.gov.ph" },
+                    { text: "Metropolitan Manila Development Authority (MMDA)", url: "https://www.mmda.gov.ph" }
+                ]
+            }
+        };
+
+        function openModal(issue) {
+            const modal = document.getElementById('issueModal');
+            const data = issueData[issue];
+            
+            document.getElementById('modalTitle').textContent = data.title;
+            
+            let sourcesHTML = '<div class="sources"><h4>📖 Learn More From These Sources:</h4>';
+            data.sources.forEach(source => {
+                sourcesHTML += `<a href="${source.url}" class="source-link" target="_blank" rel="noopener noreferrer">→ ${source.text}</a>`;
+            });
+            sourcesHTML += '</div>';
+            
+            document.getElementById('modalBody').innerHTML = data.content + sourcesHTML;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('issueModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('issueModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        function handleSubscribe(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input').value;
+            alert(`Thanks! We'll send updates to ${email}. Check your inbox soon!`);
+            event.target.reset();
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add subtle animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .issue-item, .action-box').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
